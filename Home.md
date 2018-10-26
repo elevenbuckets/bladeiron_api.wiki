@@ -46,6 +46,10 @@ Example:
 | **call(ctrName)(callName)(args)**  |     smart contract (constant) call returns   |        404              |
 | **sendTk(ctrName)(callName)(args)(amount)**  |         QID             |        404              |
 | **allAccounts**  |         [addr1, addr2, ...]             |        404              |
+| **linkAccount(address)**  |         Bool             |                      |
+| **getTkObj(ctrName)(callName)(args)(amount)**  |         jobObj             |                      |
+| **processJobs(jobObjList)**  |         Object             |         404             |
+| **getReceipts(QID)**  |         Object             |                      |
 
 Both calls are [curried functions](https://en.wikipedia.org/wiki/Currying). BladeIron learns about the dapp smart contract (ctrName) by parsing contract ABI. When performing smart contract transaction (sendTk), the current beta version use
 fixed gas amount at 250000, if function is payable, just pass the amount (in Wei) in call.
