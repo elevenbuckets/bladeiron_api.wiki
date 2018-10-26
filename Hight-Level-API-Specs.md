@@ -44,16 +44,37 @@ Example:
 | Method Calls                  |         Returns          |          Error          |
 |--|--|--|
 | **call(ctrName)(callName)(args)**  |     smart contract (constant) call returns   |        404              |
-| **sendTk(ctrName)(callName)(args)(amount)**  |         QID             |        404              |
+| **sendTk(ctrName)(callName)(args)(amount)**  |       QID             |        404              |
 | **allAccounts()**  |         [addr1, addr2, ...]             |        404              |
 | **linkAccount(address)**  |         Bool             |                      |
 | **getTkObj(ctrName)(callName)(args)(amount)**  |         jobObj             |                      |
-| **processJobs(jobObjList)**  |         Object             |         404             |
-| **getReceipts(QID)**  |         Object             |                      |
+| **processJobs(jobObjList)**  |         QID             |         404             |
+| **getReceipts(QID)**  |         Receipt Object             |        404              |
 
 The first two calls are both [curried functions](https://en.wikipedia.org/wiki/Currying). BladeIron learns about the dapp smart contract (ctrName) by parsing contract ABI. When performing smart contract transaction (sendTk). The amount of gas used will be calculated automatically. If function is payable, just pass the amount (in Wei) in call. It is also possible to collect multiple contract call job object via multiple getTkObj() calls and then passed the ordered-list into processJobs() for batched transactions.
 
-Note that many features related Ethereum require main UI master password to be unlocked to be callable.
+Note that many features related Ethereum require main UI master password to be unlocked to be callable. Also notice that since these calls gets results via JSON-RPC server, the returned object is formatted following JSONRPC standard where you can find the *actual* results in its 'result' k-v pair. For example:
+
+```
+[-= ElevenBuckets@DevCon4 =-]$ dlogs.getReceipts('1667431e-d153-4da2-8c23-2b271ded9f56')
+{ jsonrpc: '2.0',
+  id: '20d62805-dc6b-4063-9988-d797286e18b1',
+  result: 
+   [ { blockHash: '0x93b85339b13b9a82a450782e92bbfca73f2e85e5bd634b41ffe34645be99be09',
+       blockNumber: 3229646,
+       contractAddress: null,
+       cumulativeGasUsed: 811000,
+       from: '0xb440ea2780614b3c6a00e512f432785e7dfafa3e',
+       gasUsed: 36518,
+       logs: [Array],
+       logsBloom: '0x00000000000000000002800000000000000000000400000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000008020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000050000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000002000000000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000',
+       status: '0x1',
+       to: '0x24fb0c079f1132bf83f0c4dfde62347267add334',
+       transactionHash: '0x37869d6eaa73f8def04ebf34f26404bc61e57c5e205b6c8724e81bd65fd07f9e',
+       transactionIndex: 1 } ] }
+[-= ElevenBuckets@DevCon4 =-]$
+```
+The code block above shows the returns from a 'getReceipts' call. In addition to the actual answer put under the 'result' key of the receipt, there were also some typical jsonrpc outputs.
 
 #### 3. IPFS (go-ipfs) related methods
 | Method Calls                  |         Returns          |          Error          |
