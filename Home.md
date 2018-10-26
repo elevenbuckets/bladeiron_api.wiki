@@ -45,7 +45,7 @@ Example:
 |--|--|--|
 | **call(ctrName)(callName)(args)**  |     smart contract (constant) call returns   |        404              |
 | **sendTk(ctrName)(callName)(args)(amount)**  |         QID             |        404              |
-| **allAccounts**  |         [addr1, addr2, ...]             |        404              |
+| **allAccounts()**  |         [addr1, addr2, ...]             |        404              |
 | **linkAccount(address)**  |         Bool             |                      |
 | **getTkObj(ctrName)(callName)(args)(amount)**  |         jobObj             |                      |
 | **processJobs(jobObjList)**  |         Object             |         404             |
@@ -87,4 +87,6 @@ As mentioned, we expanded the web3 utility functions, mostly focus on unit / typ
 
 ## Notes:
  - We are still working on implementing app-specific ACL (access control).
+ - 11BE handles ERC20 Token transfer in the same functions sending Ether, simply change Symbol from 'ETH' to specific token.
+ - Currently all transfer / send related functions are not yet exposed within high-level functions, due to ongoing ACL development. 
  
