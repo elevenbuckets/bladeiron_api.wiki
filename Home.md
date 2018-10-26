@@ -83,3 +83,7 @@ These functions are taken or expanded from existing web3.utils.
 | **bytes32ToAscii(bytes32Str)** | ASCII | throw |
 
 As mentioned, we expanded the web3 utility functions, mostly focus on unit / type conversions, for parsing outputs from smart contract calls.
+
+## Notes:
+ - We are still working on implementing app-specific ACL (access control).
+ 
