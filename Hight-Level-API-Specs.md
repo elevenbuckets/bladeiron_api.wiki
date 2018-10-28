@@ -56,7 +56,6 @@ The first two calls are both [curried functions](https://en.wikipedia.org/wiki/C
 Note that many features related Ethereum require main UI master password to be unlocked to be callable. Also notice that since these calls gets results via JSON-RPC server, the returned object is formatted following JSONRPC standard where you can find the *actual* results in its 'result' k-v pair. For example:
 
 ```
-[-= ElevenBuckets@DevCon4 =-]$ dlogs.getReceipts('1667431e-d153-4da2-8c23-2b271ded9f56')
 { jsonrpc: '2.0',
   id: '20d62805-dc6b-4063-9988-d797286e18b1',
   result: 
@@ -72,7 +71,6 @@ Note that many features related Ethereum require main UI master password to be u
        to: '0x24fb0c079f1132bf83f0c4dfde62347267add334',
        transactionHash: '0x37869d6eaa73f8def04ebf34f26404bc61e57c5e205b6c8724e81bd65fd07f9e',
        transactionIndex: 1 } ] }
-[-= ElevenBuckets@DevCon4 =-]$
 ```
 The code block above shows the returns from a 'getReceipts' call. In addition to the actual answer put under the 'result' key of the receipt, there were also some typical jsonrpc outputs.
 
