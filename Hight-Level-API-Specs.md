@@ -53,7 +53,7 @@ Example:
 
 The first two calls are both [curried functions](https://en.wikipedia.org/wiki/Currying). BladeIron learns about the dapp smart contract (ctrName) by parsing contract ABI. When performing smart contract transaction (sendTk). The amount of gas used will be calculated automatically. If function is payable, just pass the amount (in Wei) in call. It is also possible to collect multiple contract call job object via multiple getTkObj() calls and then passed the ordered-list into processJobs() for batched transactions.
 
-Note that many features related Ethereum require main UI master password to be unlocked to be callable. Also notice that since these calls gets results via JSON-RPC server, the returned object is formatted following JSONRPC standard where you can find the *actual* results in its 'result' k-v pair. For example:
+Note that many features related Ethereum require main UI master password to be unlocked to be callable. Also notice that since these calls gets results via JSON-RPC server, the returned object is formatted following **JSONRPC standard** where you can find the *actual* results in its 'result' k-v pair. For example:
 
 ```
 { jsonrpc: '2.0',
