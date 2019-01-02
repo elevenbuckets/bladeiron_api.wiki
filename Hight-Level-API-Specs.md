@@ -13,10 +13,10 @@ There are two different APIs in 11BE:
 
 
 #### 1. RPC server configure & connection
-|   Method Call   |             Returns          |          Error          |
+|   Method Call   | Returns Promise|        Resolve Returns          |
 |--|--|--|
-| **connectRPC(options)**     |         Bool             |        404              |
-| **init**      |                                Object  |        404              |
+| **connectRPC(options)**     |true|         Bool             |
+| **init**      |true|      Config & State Object      |
 
 ##### Options 
 In *connectRPC*, the input options are passed in as single object that can have the following contents:
