@@ -1,4 +1,4 @@
-# BladeIron Client API (Draft)
+# BladeIron Client API (WIP)
 
 There are two different APIs in 11BE:
 #### Low-level **BladeIron jsonrpc API**
@@ -26,6 +26,7 @@ In *connectRPC*, the input options are passed in as single object that can have 
  - **contracts**: List of objects, each must contains two keys: 
    - *ctrName*: String used to reference the contract.
    - *conditions*: List of available condition types (see below)
+- **account**: Wallet address to be used to interact with contracts of the app.
  - **networkID**: integer, indicating which ethereum network the app was deployed.
  - **version**: app version.
 
@@ -36,71 +37,57 @@ Example:
  	"artifactDir": "/home/jasonlin/Proj/Playground/dlogs/build/contracts",
   	"conditionDir": "/home/jasonlin/Proj/Playground/ethsf_dlogs/conditions",
   	"contracts": [{ "ctrName": "DLogs", "conditions": ["Sanity"] }],
+        "account": "0xf053b7f56beffbf660bbf81a7fd98880f1f550e7",
   	"networkID": 4,
   	"version": "1.0"
  }
 ```
 #### 2. Ethereum (geth) related methods
-| Method Calls                  |         Returns          |          Error          |
+| Method Calls                  | Return Promise |         Resolve returns          |
 |--|--|--|
-| **call(ctrName)(callName)(args)**  |     smart contract (constant) call returns   |        404              |
-| **sendTk(ctrName)(callName)(args)(amount)**  |       QID             |        404              |
-| **allAccounts()**  |         [addr1, addr2, ...]             |        404              |
-| **linkAccount(address)**  |         Bool             |                      |
-| **getTkObj(ctrName)(callName)(args)(amount)**  |         jobObj             |                      |
-| **processJobs(jobObjList)**  |         QID             |         404             |
-| **getReceipts(QID)**  |         Receipt Object             |        404              |
+| **call(ctrName)(callName)(args)**  | true |     smart contract (constant) call returns   |
+| **sendTk(ctrName)(callName)(args)(amount)**  |true|       QID             |
+| **allAccounts()**  |true|         [addr1, addr2, ...]             |
+| **linkAccount(address)**  |false|         Bool             |
+| **getTkObj(ctrName)(callName)(args)(amount)**  |true|         jobObj             |
+| **processJobs(jobObjList)**  |true|         QID             |
+| **getReceipts(QID)**  |true|         Receipt Object             |
 
 The first two calls are both [curried functions](https://en.wikipedia.org/wiki/Currying). BladeIron learns about the dapp smart contract (ctrName) by parsing contract ABI. When performing smart contract transaction (sendTk). The amount of gas used will be calculated automatically. If function is payable, just pass the amount (in Wei) in call. It is also possible to collect multiple contract call job object via multiple getTkObj() calls and then passed the ordered-list into processJobs() for batched transactions.
 
-Note that many features related Ethereum require main UI master password to be unlocked to be callable. Also notice that since these calls gets results via JSON-RPC server, the returned object is formatted following **JSONRPC standard** where you can find the *actual* results in its 'result' k-v pair. For example:
-
-```
-{ jsonrpc: '2.0',
-  id: '20d62805-dc6b-4063-9988-d797286e18b1',
-  result: 
-   [ { blockHash: '0x93b85339b13b9a82a450782e92bbfca73f2e85e5bd634b41ffe34645be99be09',
-       blockNumber: 3229646,
-       contractAddress: null,
-       cumulativeGasUsed: 811000,
-       from: '0xb440ea2780614b3c6a00e512f432785e7dfafa3e',
-       gasUsed: 36518,
-       logs: [Array],
-       logsBloom: '0x00000000000000000002800000000000000000000400000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000008020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000050000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000002000000000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000',
-       status: '0x1',
-       to: '0x24fb0c079f1132bf83f0c4dfde62347267add334',
-       transactionHash: '0x37869d6eaa73f8def04ebf34f26404bc61e57c5e205b6c8724e81bd65fd07f9e',
-       transactionIndex: 1 } ] }
-```
-The code block above shows the returns from a 'getReceipts' call. In addition to the actual answer put under the 'result' key of the receipt, there were also some typical jsonrpc outputs.
+Note that many features related Ethereum require main UI master password to be unlocked to be callable. Also notice that **_all functions that interact with BladeIron rpc-websocket server will returns ES6 promises. The return values in the table merely shows what the resolved promises will return._**
 
 #### 3. IPFS (go-ipfs) related methods
-| Method Calls                  |         Returns          |          Error          |
+| Method Calls                  | Return Promise |         Resolve Returns          |
 |--|--|--|
-| **ipfsId()** | Object: { id, publicKey, addresses, agentVersion, protocolVersion }  | 404 |
-| **ipfsPut(filePath)** | Object: { filePath, ipfsHash } | 404 |
-| **ipfsRead(ipfsHash)** | Buffer | 404 |
-| **ipnsPublish(ipfsHash)**| Object: { nameHash, ipfsHash }| 404 |
-| **pullIPNS(ipnsHash)** | Object | 404 |
+| **ipfsId()** |true| ipfs Id Object  |
+| **ipfsPut(filePath)** |true| Object: { filePath, ipfsHash } |
+| **ipfsRead(ipfsHash)** |true| Buffer |
+| **ipnsPublish(ipfsHash)**|true| Object: { nameHash, ipfsHash }|
+| **pullIPNS(ipnsHash)** |true| Object |
+| **ipfs_pubsub_subscribe(topic)(handler)** |true| Bool |
+| **ipfs_pubsub_publish(topic, msgBuffer)** |true| Bool |
+| **ipfs_pubsub_unsubscribe(topic)** |true| Bool |
+| **ipfs_pubsub_update_handler(topic)(handler)** |true| Bool |
 
-For the most part, IPFS related functions are faithfully replicated from go-ipfs-js API. Currently we have certain case-specific design such as pulling IPNS always assuming JSON in return.
+For the most part, IPFS related functions are faithfully replicated from go-ipfs-js API. Currently we have certain case-specific design such as pulling IPNS always assuming JSON in return. Note that BladeIron handles all IPFS pubsub request via server and then emit unified rpc-webocket event to client, the topic can be found in the object content of the event. On the client side, a dispatcher will be used to handle all IPFS pubsub event, where topic-specific handler can be installed, just like regular PUBSUB. This allows simplifying server-client communication while supporting multiple pubsub from potentially many different backend node services that BladeIron server connects to. 
 
 #### 4. Utility Functions
 
 These functions are taken or expanded from existing web3.utils.
 
-| Method Calls                  |         Returns          |          Error          |
-|--|--|--|
-| **toAddress(HexStr)** | Ethereum address | throw |
-| **toAscii(Input)** | Ascii | throw |
-| **toHex(Input)** | Hex | throw |
-| **toDecimal(Input)** | decimals | throw |
-| **toWei(Input, unit)** | wei number | throw |
-| **fromWei(Input, unit)** | <unit> number | throw |
-| **bytes32ToAddress(bytes32Str)** | Ethereum address | throw |
-| **bytes32ToDecimals(bytes32Str)** | Decimals | throw |
-| **bytes32ToBigNumber(bytes32Str)** | BigNumber | throw |
-| **bytes32ToAscii(bytes32Str)** | ASCII | throw |
+| Method Calls                  |         Returns          |
+|--|--|
+| **toAddress(HexStr)** | Ethereum address |
+| **toAscii(Input)** | Ascii |
+| **toHex(Input)** | Hex |
+| **toDecimal(Input)** | decimals |
+| **toWei(Input, unit)** | wei number |
+| **fromWei(Input, unit)** | <unit> number |
+| **bytes32ToAddress(bytes32Str)** | Ethereum address |
+| **bytes32ToDecimals(bytes32Str)** | Decimals |
+| **bytes32ToBigNumber(bytes32Str)** | BigNumber |
+| **bytes32ToAscii(bytes32Str)** | ASCII |
 
 As mentioned, we expanded the web3 utility functions, mostly focus on unit / type conversions, for parsing outputs from smart contract calls.
 
@@ -108,4 +95,5 @@ As mentioned, we expanded the web3 utility functions, mostly focus on unit / typ
  - We are still working on implementing app-specific ACL (access control).
  - 11BE handles ERC20 Token transfer in the same functions sending Ether, simply change Symbol from 'ETH' to specific token.
  - Currently all transfer / send related functions are not yet exposed within high-level functions, due to ongoing ACL development. 
+ - BladeIron **_does_** support signing messages with wallet keys in low-level API, but is currently limited for non-transaction signature.
  
