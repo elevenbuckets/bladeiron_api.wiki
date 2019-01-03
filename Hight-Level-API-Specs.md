@@ -81,7 +81,7 @@ These functions are taken or expanded from existing web3.utils.
 | **toAddress(HexStr)** | Ethereum address |
 | **toAscii(Input)** | Ascii |
 | **toHex(Input)** | Hex |
-| **toBigNumber(Input)** | BN |
+| **toBigNumber(Input)** | BigNumber |
 | **toDecimal(Input)** | decimals |
 | **toWei(Input, unit)** | wei number |
 | **fromWei(Input, unit)** | <unit> number |
