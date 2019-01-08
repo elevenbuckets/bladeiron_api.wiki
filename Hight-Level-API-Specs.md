@@ -49,7 +49,7 @@ Example:
 | **sendTk(ctrName)(callName)(args)(amount)**  |true|       QID             |
 | **sendTx(tokenSymbol)(toAddress, UnitAmount)**  |true|       QID             |
 | **allAccounts()**  |true|         [addr1, addr2, ...]             |
-| **linkAccount(address)**  |false|         Bool             |
+| **linkAccount(address)**  |true|         Bool             |
 | **getTkObj(ctrName)(callName)(args)(amount)**  |true|         jobObj             |
 | **processJobs(jobObjList)**  |true|         QID             |
 | **getReceipts(QID)**  |true|         Receipt Object             |
