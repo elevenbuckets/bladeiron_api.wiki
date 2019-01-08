@@ -47,6 +47,7 @@ Example:
 |--|--|--|
 | **call(ctrName)(callName)(args)**  | true |     smart contract (constant) call returns   |
 | **sendTk(ctrName)(callName)(args)(amount)**  |true|       QID             |
+| **sendTx(tokenSymbol)(toAddress, UnitAmount)**  |true|       QID             |
 | **allAccounts()**  |true|         [addr1, addr2, ...]             |
 | **linkAccount(address)**  |false|         Bool             |
 | **getTkObj(ctrName)(callName)(args)(amount)**  |true|         jobObj             |
