@@ -90,12 +90,24 @@ These functions are taken or expanded from existing web3.utils.
 | **bytes32ToDecimals(bytes32Str)** | Decimals |
 | **bytes32ToBigNumber(bytes32Str)** | BigNumber |
 | **bytes32ToAscii(bytes32Str)** | ASCII |
+| **verifySignature(sigObj)** | bool | 
 
 As mentioned, we expanded the web3 utility functions, mostly focus on unit / type conversions, for parsing outputs from smart contract calls.
+
+`verifySignature` is used to verify non-transaction signature against payload. The `sigObj` of `verifySignature` is an object contain `payload`, `v`, `r`, `s`, `networkID`. The `payload`, `r`, and `s` must be `Buffer`, while `v` and `netWorkID` are `Number`.
+
+#### 5. Merkle Tree Functions
+| Method calls | Returns |
+| -- | -- |
+| **makeMerkleTree(HexArray leaves)** | merkleTree instance |
+| **getMerkleProof(HexArray leaves, Hex targetLeaf)** | [HexArray proof, HexArray isLeft, Hex merkleRoot] |
+
+The input argument `leaves` is an array of hex values which contains the leaves of a tree. The `makeMerkleTree()` method returns `merkleTree` instance which include the leaves, sorted by their buffer. The `getMerkleProof()` can prepare the required data to validate the `targetLeaf`. To validate a leave, one can follow the code here (a smart contract) https://github.com/elevenbuckets/merkle_tree/blob/master/truffle/contracts/MerkleTreeValidator.sol#L31-L47 .
+
+For more information about the `merkleTree` instance, see https://github.com/elevenbuckets/merkle_tree
 
 ## Notes:
  - We are still working on implementing app-specific ACL (access control).
  - 11BE handles ERC20 Token transfer in the same functions sending Ether, simply change Symbol from 'ETH' to specific token.
  - Currently all transfer / send related functions are not yet exposed within high-level functions, due to ongoing ACL development. 
- - BladeIron **_does_** support signing messages with wallet keys in low-level API, but is currently limited for non-transaction signature.
  
