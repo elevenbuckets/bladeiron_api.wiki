@@ -110,4 +110,5 @@ For more information about the `merkleTree` instance, see https://github.com/ele
  - We are still working on implementing app-specific ACL (access control).
  - 11BE handles ERC20 Token transfer in the same functions sending Ether, simply change Symbol from 'ETH' to specific token.
  - Currently all transfer / send related functions are not yet exposed within high-level functions, due to ongoing ACL development. 
+ - BladeIron _**does**_ support signing messages with wallet keys in low-level API, but is limited for non-transaction signature.
  
