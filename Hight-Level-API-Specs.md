@@ -17,6 +17,7 @@ There are two different APIs in 11BE:
 |--|--|--|
 | **connectRPC(options)**     |true|         Bool             |
 | **init**      |true|      Config & State Object      |
+| **connectABI(ctrName, ctrAddr, suffix, condType)**|true| {ctrName_suffix: ctrAddr}|
 
 ##### Options 
 In *connectRPC*, the input options are passed in as single object that can have the following contents:
@@ -42,6 +43,14 @@ Example:
   	"version": "1.0"
  }
 ```
+##### connectABI(): instances of same contract ABI
+This function adding an ABI binding of pre-defined contracts that points to different instance address.
+It is more common in contracts that are dynamically created by calling smart contract functions, such as
+ENS bids.
+
+If the contract binding is successful, returns an object with a key of the alias of instance (with contract name and 
+a given suffix. connected with underscore), as well as the contract address provided in its value.
+
 #### 2. Ethereum (geth) related methods
 | Method Calls                  | Return Promise |         Resolve returns          |
 |--|--|--|
