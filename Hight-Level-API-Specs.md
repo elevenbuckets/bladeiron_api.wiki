@@ -73,8 +73,8 @@ Of course, the **real super power** of BladeIron is batched job queue, which can
 
 ```
 this.manualGasBatch(2000000)(
-        this.Tk('DAI')('approve')(this.ctrAddrBook['OptractRegistry'], tokenAmount)(),
-        this.Tk(this.ctrName)('createOptract')(ethAmount, totalPrice, period)()
+        this.Tk('DAI')('approve')(ctrAddr, tokenAmount)(),
+        this.Tk(this.ctrName)('ctr_fn_call')(args1, args2)()
 ).then((QID) =>
 {
         return this.getReceipts(QID).then((QIDlist) => { return {[QID]: QIDlist} });
