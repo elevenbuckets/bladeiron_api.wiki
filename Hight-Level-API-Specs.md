@@ -62,10 +62,27 @@ a given suffix. connected with underscore), as well as the contract address prov
 | **getTkObj(ctrName)(callName)(args)(amount)**  |true|         jobObj             |
 | **processJobs(jobObjList)**  |true|         QID             |
 | **getReceipts(QID)**  |true|         Receipt Object             |
+| **Tk(ctrName)(callName)(args)(amount)** |false|function list (for manualGasBatch())|
+| **manualGasBatch(gasAmount)(...fns)**|true| QID |
 
 As you can see, many of the API calls are [curried functions](https://en.wikipedia.org/wiki/Currying). BladeIron learns about the dapp smart contract (ctrName) by parsing contract ABI. When performing smart contract transaction (sendTk). The amount of gas used will be calculated automatically. If function is payable, just pass the amount (in Wei) in call. It is also possible to collect multiple contract call job object via multiple getTkObj() calls and then passed the ordered-list into processJobs() for batched transactions.
 
 Note that many features related Ethereum require main UI master password to be unlocked to be callable. Also notice that **_all functions that interact with BladeIron rpc-websocket server will returns ES6 promises. The return values in the table merely shows what the resolved promises will return._**
+
+Of course, the **real super power** of BladeIron is batched job queue, which can be accessed in BladeIron high-level API manualGasBatch, as demonstrated below:
+
+```
+this.manualGasBatch(2000000)(
+        this.Tk('DAI')('approve')(this.ctrAddrBook['OptractRegistry'], tokenAmount)(),
+        this.Tk(this.ctrName)('createOptract')(ethAmount, totalPrice, period)()
+).then((QID) =>
+{
+        return this.getReceipts(QID).then((QIDlist) => { return {[QID]: QIDlist} });
+});
+```
+
+The gasAmount parameters are fallback default when BladeIron cannot properly estimate the cost. each tasks enqueued using Tk() function call with same parameters as sendTk. Once executed, the receipts of the batch jobs can be queried
+using getReceipts with its QID.
 
 #### 3. IPFS (go-ipfs) related methods
 | Method Calls                  | Return Promise |         Resolve Returns          |
