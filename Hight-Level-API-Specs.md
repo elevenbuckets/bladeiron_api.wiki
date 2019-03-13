@@ -87,7 +87,14 @@ using getReceipts with its QID.
 #### 3. IPFS (go-ipfs) related methods
 | Method Calls                  | Return Promise |         Resolve Returns          |
 |--|--|--|
-| **ipfsId()** |true| ipfs Id Object  |
+| **ipfsId()** |true| ipfs id object  |
+| **ipfsPinList()** |true| ipfs pin list |
+| **ipfsGetConfigs()** |true| ipfs config object |
+| **ipfsSetConfigs(entry, value)** |true| ipfs config modified response |
+| **pingIPFSPeer(nodehash)** |true| object |
+| **findIPFSPeer(nodehash)** |true| ipfs dht peer query response |
+| **ipfsSwarmConnect()** |true| ipfs swarm connect response |
+| **ipfsSwarmDisonnect()** |true| ipfs swarm disconnect response |
 | **ipfsPut(filePath)** |true| Object: { filePath, ipfsHash } |
 | **ipfsRead(ipfsHash)** |true| Buffer |
 | **ipnsPublish(ipfsHash)**|true| Object: { nameHash, ipfsHash }|
