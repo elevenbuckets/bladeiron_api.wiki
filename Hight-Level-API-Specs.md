@@ -93,8 +93,8 @@ using getReceipts with its QID.
 | **ipfsSetConfigs(entry, value)** |true| ipfs config modified response |
 | **pingIPFSPeer(nodehash)** |true| object |
 | **findIPFSPeer(nodehash)** |true| ipfs dht peer query response |
-| **ipfsSwarmConnect()** |true| ipfs swarm connect response |
-| **ipfsSwarmDisonnect()** |true| ipfs swarm disconnect response |
+| **ipfsSwarmConnect(multiAddr)** |true| ipfs swarm connect response |
+| **ipfsSwarmDisonnect(multiAddr)** |true| ipfs swarm disconnect response |
 | **ipfsPut(filePath)** |true| Object: { filePath, ipfsHash } |
 | **ipfsRead(ipfsHash)** |true| Buffer |
 | **ipnsPublish(ipfsHash)**|true| Object: { nameHash, ipfsHash }|
